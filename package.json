@@ -1,0 +1,21 @@
+{
+  "name": "shipmui-lite",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Free open-source TypeScript SaaS starter kit with React, Material UI, Express, Prisma & PostgreSQL",
+  "license": "MIT",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @shipmui/api --filter @shipmui/web dev",
+    "build": "pnpm -r --workspace-concurrency=1 run build",
+    "typecheck": "pnpm --filter @shipmui/shared build && pnpm -r run typecheck",
+    "lint": "pnpm -r run lint",
+    "test": "pnpm --filter @shipmui/shared build && pnpm -r run test",
+    "db:generate": "pnpm --filter @shipmui/api db:generate",
+    "db:migrate": "pnpm --filter @shipmui/api db:migrate",
+    "db:seed": "pnpm --filter @shipmui/api db:seed"
+  }
+}

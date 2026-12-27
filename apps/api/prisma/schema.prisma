@@ -1,0 +1,52 @@
+// ShipMUI Lite database schema. Single-user resources owned by the signed-in user.
+// Connection URL lives in prisma.config.ts (Prisma ORM 7).
+
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ItemStatus {
+  BACKLOG
+  IN_PROGRESS
+  DONE
+}
+
+enum ItemPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  items Item[]
+}
+
+model Item {
+  id          String       @id @default(cuid())
+  ownerId     String
+  title       String
+  description String?
+  status      ItemStatus   @default(BACKLOG)
+  priority    ItemPriority @default(MEDIUM)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, createdAt])
+  @@index([ownerId, status])
+}
